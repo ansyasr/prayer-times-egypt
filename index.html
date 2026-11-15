@@ -4,8 +4,31 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#8ec9f5">
-  <meta name="description" content="مواعيد الصلاة في كل محافظات ومدن مصر، بالإضافة إلى مواعيد قيام الليل وصلاة الجمعة وصلاة العيد.">
-  <title>مواعيد الصلاة في مصر</title>
+  <meta name="description" content="مواقيت الصلاة في مصر، وأذكار الصباح والمساء وما بعد الصلاة والنوم، مع بوصلة لتحديد اتجاه القبلة حسب مدينتك.">
+  <meta name="robots" content="index, follow">
+  <meta name="google-site-verification" content="NJ9MxRTSy5qAov61N3dLYY6BcZCd-fdaAMJXEGA1mLI">
+  <link rel="canonical" href="https://mawaqit-alsalah-egypt.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_EG">
+  <meta property="og:title" content="مواقيت الصلاة اليوم في مصر">
+  <meta property="og:description" content="اعرف مواعيد الصلاة اليوم في محافظات ومدن مصر، واختر مدينتك لعرض المواقيت.">
+  <meta property="og:url" content="https://mawaqit-alsalah-egypt.vercel.app/">
+  <meta name="twitter:card" content="summary">
+  <title>مواقيت الصلاة اليوم في مصر | مواعيد الصلاة حسب مدينتك</title>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "مواقيت الصلاة في مصر",
+      "url": "https://mawaqit-alsalah-egypt.vercel.app/",
+      "description": "مواقيت الصلاة في مصر، وأذكار الصباح والمساء وما بعد الصلاة والنوم، مع بوصلة لتحديد اتجاه القبلة حسب مدينتك.",
+      "inLanguage": "ar-EG",
+      "areaServed": {
+        "@type": "Country",
+        "name": "مصر"
+      }
+    }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -23,20 +46,31 @@
   </div>
 
   <header class="header">
+    <button class="theme-toggle" id="themeToggle" type="button" role="switch" aria-checked="false" aria-label="تفعيل الوضع الليلي" title="يتغير الوضع تلقائيًا حسب الوقت المحلي">
+      <span class="theme-switch-track" aria-hidden="true">
+        <span class="switch-icon switch-sun">☀</span>
+        <span class="switch-icon switch-moon">☾</span>
+        <span class="switch-knob"></span>
+      </span>
+      <span class="theme-switch-label">نهاري</span>
+    </button>
     <h1>مواعيد الصلاة في مصر</h1>
     <p class="today" id="todayText"></p>
+    <button class="location-button" id="locateBtn" type="button">تحديد موقعي تلقائيًا</button>
+    <p class="location-status" id="locationStatus" role="status" aria-live="polite" hidden></p>
   </header>
 
   <main class="container">
 
     <!-- التبويبات -->
-    <nav class="tabs" role="tablist">
-      <button class="tab active" role="tab" id="tabBtnDaily" data-tab="daily" aria-selected="true">مواعيد الصلاة</button>
-      <button class="tab" role="tab" id="tabBtnOther" data-tab="other" aria-selected="false">صلوات أخرى</button>
+    <nav class="tabs" role="tablist" aria-label="الأقسام الرئيسية">
+      <button class="tab active" role="tab" id="tabBtnDaily" data-tab="daily" aria-controls="tab-daily" aria-selected="true">مواعيد الصلاة</button>
+      <button class="tab" role="tab" id="tabBtnAdhkar" data-tab="adhkar" aria-controls="tab-adhkar" aria-selected="false">الأذكار</button>
+      <button class="tab" role="tab" id="tabBtnQibla" data-tab="qibla" aria-controls="tab-qibla" aria-selected="false">القبلة</button>
     </nav>
 
     <!-- ========== مواعيد الصلاة اليومية ========== -->
-    <section class="panel" id="tab-daily">
+    <section class="panel" id="tab-daily" role="tabpanel" aria-labelledby="tabBtnDaily">
       <div class="card">
         <label class="field">
           <span>المحافظة</span>
@@ -48,78 +82,126 @@
         </label>
       </div>
 
-      <p class="hint" id="dHint">اختر المحافظة والمدينة لعرض مواعيد الصلاة اليوم.</p>
-      <p class="status" id="dLoading" hidden>جاري تحميل المواعيد...</p>
-      <p class="status error" id="dError" hidden>
-        تعذر تحميل المواعيد. تأكد من الاتصال بالإنترنت.
-        <button class="retry" id="dRetry" type="button">إعادة المحاولة</button>
-      </p>
+      <nav class="daily-sections" role="tablist" aria-label="أقسام مواعيد الصلاة">
+        <button class="daily-section-tab active" id="dailyTabFard" type="button" role="tab" aria-controls="dailyFard" aria-selected="true" data-daily-section="fard">مواعيد الفروض</button>
+        <button class="daily-section-tab" id="dailyTabSunnah" type="button" role="tab" aria-controls="dailySunnah" aria-selected="false" data-daily-section="sunnah">مواعيد السنن</button>
+      </nav>
 
-      <div id="dResult" hidden>
-        <div class="next-card">
-          <div class="next-label">الصلاة القادمة</div>
-          <div class="next-name" id="nextName">—</div>
-          <div class="next-time" id="nextTime">—</div>
-          <div class="next-count">المتبقي: <span id="nextCount">—</span></div>
+      <section id="dailyFard" role="tabpanel" aria-labelledby="dailyTabFard">
+        <p class="hint" id="dHint">اختر المحافظة والمدينة لمعرفة مواقيت الصلاة اليوم في مصر.</p>
+        <p class="status" id="dLoading" hidden>جاري تحميل المواعيد...</p>
+        <p class="status error" id="dError" hidden>
+          تعذر تحميل المواعيد. تأكد من الاتصال بالإنترنت.
+          <button class="retry" id="dRetry" type="button">إعادة المحاولة</button>
+        </p>
+
+        <div id="dResult" hidden>
+          <div class="next-card">
+            <div class="next-label">الصلاة القادمة</div>
+            <div class="next-name" id="nextName">—</div>
+            <div class="next-time" id="nextTime">—</div>
+            <div class="next-count">المتبقي: <span id="nextCount">—</span></div>
+          </div>
+          <ul class="times" id="dList"></ul>
+          <section class="rawatib-section" aria-labelledby="rawatibHeading">
+            <h2 id="rawatibHeading">سنن الرواتب مع كل فرض</h2>
+            <p class="rawatib-intro">مواعيدها مرتبطة بدخول وقت الفرض: القبلية بعد الأذان وقبل الفرض، والبعدية بعده.</p>
+            <div class="rawatib-list" id="dRawatib"></div>
+          </section>
+          <p class="note" id="dPlace"></p>
         </div>
-        <ul class="times" id="dList"></ul>
-        <p class="note" id="dPlace"></p>
-      </div>
+      </section>
+
+      <section id="dailySunnah" role="tabpanel" aria-labelledby="dailyTabSunnah" hidden>
+        <p class="hint" id="dSunnahHint">اختر المحافظة والمدينة لعرض مواعيد السنن.</p>
+        <p class="status" id="dSunnahLoading" hidden>جاري حساب مواعيد السنن...</p>
+        <p class="status error" id="dSunnahError" role="status" aria-live="polite" hidden></p>
+        <div class="sunnah-cards" id="dSunnahCards" hidden></div>
+      </section>
     </section>
 
-    <!-- ========== صلوات أخرى ========== -->
-    <section class="panel" id="tab-other" hidden>
-      <div class="card">
-        <label class="field">
-          <span>المحافظة</span>
-          <select id="oGov"></select>
-        </label>
-        <label class="field">
-          <span>المدينة</span>
-          <select id="oCity" disabled></select>
-        </label>
-        <label class="field">
-          <span>الصلاة</span>
-          <select id="oType">
-            <option value="qiyam">قيام الليل</option>
-            <option value="jumua">صلاة الجمعة</option>
-            <option value="fitr">صلاة عيد الفطر</option>
-            <option value="adha">صلاة عيد الأضحى</option>
-          </select>
-        </label>
-      </div>
-
-      <p class="hint" id="oHint">اختر المحافظة والمدينة ونوع الصلاة لعرض الموعد.</p>
-      <p class="status" id="oLoading" hidden>جاري تحميل الموعد...</p>
-      <p class="status error" id="oError" hidden>
-        تعذر تحميل الموعد. تأكد من الاتصال بالإنترنت.
-        <button class="retry" id="oRetry" type="button">إعادة المحاولة</button>
-      </p>
-
-      <div id="oResult" hidden>
-        <div class="other-card">
-          <h2 id="oTitle"></h2>
-          <div class="big-time" id="oBig"></div>
-          <div class="big-sub" id="oSub"></div>
-          <ul class="details" id="oDetails"></ul>
+    <!-- ========== الأذكار ========== -->
+    <section class="panel" id="tab-adhkar" role="tabpanel" aria-labelledby="tabBtnAdhkar" hidden>
+      <section class="adhkar-section" aria-labelledby="adhkarHeading">
+        <div class="adhkar-heading">
+          <h2 id="adhkarHeading">الأذكار اليومية</h2>
+          <p>أذكار الصباح والمساء وبعد الصلاة وقبل النوم، مع المصادر وعدّاد التكرار.</p>
         </div>
-        <p class="note" id="oNote"></p>
-      </div>
+        <div class="adhkar-periods" role="group" aria-label="اختيار مجموعة الأذكار">
+          <button class="adhkar-period" type="button" data-period="morning" aria-pressed="false">الصباح</button>
+          <button class="adhkar-period" type="button" data-period="evening" aria-pressed="false">المساء</button>
+          <button class="adhkar-period" type="button" data-period="after-prayer" aria-pressed="false">بعد الصلاة</button>
+          <button class="adhkar-period" type="button" data-period="sleep" aria-pressed="false">النوم</button>
+        </div>
+        <div class="after-prayer-choices" id="afterPrayerChoices" role="group" aria-label="اختيار الصلاة" hidden>
+          <button class="after-prayer-choice active" type="button" data-prayer="Fajr" aria-pressed="true">الفجر</button>
+          <button class="after-prayer-choice" type="button" data-prayer="Dhuhr" aria-pressed="false">الظهر</button>
+          <button class="after-prayer-choice" type="button" data-prayer="Asr" aria-pressed="false">العصر</button>
+          <button class="after-prayer-choice" type="button" data-prayer="Maghrib" aria-pressed="false">المغرب</button>
+          <button class="after-prayer-choice" type="button" data-prayer="Isha" aria-pressed="false">العشاء</button>
+        </div>
+        <p class="adhkar-prompt" id="adhkarPrompt">اختر مجموعة الأذكار لعرضها.</p>
+        <div id="adhkarContent" hidden>
+          <p class="adhkar-progress" id="adhkarProgress" aria-live="polite"></p>
+          <p class="adhkar-status" id="adhkarStatus" role="status" aria-live="polite" hidden></p>
+          <div class="adhkar-list" id="adhkarList"></div>
+          <button class="adhkar-reset" id="adhkarReset" type="button">إعادة التقدّم لهذه المجموعة</button>
+        </div>
+      </section>
+    </section>
+
+    <!-- ========== اتجاه القبلة ========== -->
+    <section class="panel" id="tab-qibla" role="tabpanel" aria-labelledby="tabBtnQibla" hidden>
+      <section class="qibla-section" aria-labelledby="qiblaHeading">
+        <div class="adhkar-heading">
+          <h2 id="qiblaHeading">اتجاه القبلة</h2>
+          <p id="qiblaPlace">اختر مدينتك من قسم مواقيت الصلاة لمعرفة اتجاه القبلة.</p>
+        </div>
+        <div class="qibla-card">
+          <div class="qibla-compass" id="qiblaCompass" role="img" aria-label="اتجاه القبلة من الشمال">
+            <span class="qibla-north">شمال</span>
+            <span class="qibla-arrow" id="qiblaArrow" aria-hidden="true">↑</span>
+            <span class="qibla-kaaba" aria-hidden="true">الكعبة</span>
+          </div>
+          <p class="qibla-bearing" id="qiblaBearing">—</p>
+          <p class="qibla-hint" id="qiblaHint">الاتجاه محسوب من الشمال الجغرافي.</p>
+          <button class="qibla-compass-button" id="qiblaCompassButton" type="button" disabled>تشغيل البوصلة الحية</button>
+          <p class="qibla-status" id="qiblaStatus" role="status" aria-live="polite"></p>
+        </div>
+      </section>
     </section>
 
   </main>
 
   <footer class="footer">
     <p class="rights">جميع الحقوق محفوظة © <span id="year">2026</span> - مواعيد الصلاة في مصر</p>
-    <p dir="ltr">Made by Eng. Anas Yasser</p>
-    <a class="instagram-link" href="https://www.instagram.com/2nas._.yasser/" target="_blank" rel="noopener noreferrer" aria-label="تابعني على إنستجرام: 2nas._.yasser">
-      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
-        <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2"></rect>
-        <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"></circle>
-        <circle cx="17.5" cy="6.5" r="1" fill="currentColor"></circle>
-      </svg>
-      <span dir="ltr">@2nas._.yasser</span>
-    </a>
+    <p class="developer-credit" dir="ltr">Developed by <span class="developer-name">Eng. Anas Yasser</span></p>
+    <p class="data-credit" dir="ltr">City data © <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a></p>
+    <div class="social-links">
+      <a class="social-link instagram-link" href="https://www.instagram.com/2nas_.yasser/" target="_blank" rel="noopener noreferrer" aria-label="تابعني على إنستجرام">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+          <defs>
+            <linearGradient id="instagramGradient" x1="3" y1="21" x2="21" y2="3" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#feda75"></stop>
+              <stop offset=".35" stop-color="#fa7e1e"></stop>
+              <stop offset=".62" stop-color="#d62976"></stop>
+              <stop offset=".82" stop-color="#962fbf"></stop>
+              <stop offset="1" stop-color="#4f5bd5"></stop>
+            </linearGradient>
+          </defs>
+          <rect x="3" y="3" width="18" height="18" rx="5" stroke="url(#instagramGradient)" stroke-width="2"></rect>
+          <circle cx="12" cy="12" r="4" stroke="url(#instagramGradient)" stroke-width="2"></circle>
+          <circle cx="17.5" cy="6.5" r="1" fill="url(#instagramGradient)"></circle>
+        </svg>
+        <span dir="ltr">Instagram</span>
+      </a>
+      <a class="social-link whatsapp-link" href="https://wa.me/201080514381" target="_blank" rel="noopener noreferrer" aria-label="تواصل معي على واتساب">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12.04 2a9.9 9.9 0 0 0-8.48 15.02L2.2 22l5.1-1.34A9.96 9.96 0 1 0 12.04 2Zm0 18.1a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.02.8.81-2.95-.2-.3a8.12 8.12 0 1 1 6.84 3.76Zm4.46-6.08c-.24-.12-1.42-.7-1.64-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.42-1.34-1.66-.14-.24-.02-.37.1-.49.1-.1.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.46-.4-.4-.54-.4h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.26 1.04.42 1.4.54.58.18 1.1.16 1.52.1.46-.06 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28Z"></path>
+        </svg>
+        <span>Whatsapp</span>
+      </a>
+    </div>
   </footer>
 
   <script src="data.js"></script>
