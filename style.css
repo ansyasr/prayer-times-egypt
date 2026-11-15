@@ -466,7 +466,7 @@ select:disabled { opacity: .55; }
   margin-top: 12px;
   padding: 16px;
   border-radius: var(--radius);
-  background: rgb(29, 27, 49);
+  background: rgba(255, 255, 255, .92);
   box-shadow: var(--shadow);
 }
 .adhkar-title { color: var(--sky-dark); font-size: 1.05rem; }
