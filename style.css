@@ -153,6 +153,11 @@ body.dark-mode .switch-knob { transform: translateX(24px); }
   text-shadow: 0 2px 8px rgba(43, 134, 200, .55);
 }
 .today {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 24px;
+  row-gap: 6px;
   margin-top: 6px;
   font-size: .95rem;
   font-weight: 600;
@@ -480,6 +485,10 @@ select:disabled { opacity: .55; }
   line-height: 2;
   white-space: pre-line;
 }
+.adhkar-text-small {
+  font-size: .82rem;
+  line-height: 1.8;
+}
 .adhkar-virtue,
 .adhkar-source { margin-top: 10px; font-size: .88rem; line-height: 1.8; }
 .adhkar-virtue { color: #315d3b; }
@@ -625,14 +634,12 @@ select:disabled { opacity: .55; }
   color: #1d1b31;
   background: linear-gradient(100deg, #1d1b31 20%, #8a6d36 45%, #1d1b31 70%);
   background-size: 220% auto;
+  background-position: center;
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: name-shimmer 5s ease-in-out infinite;
-}
-@keyframes name-shimmer {
-  0%, 65% { background-position: 100% center; }
-  100% { background-position: 0 center; }
+  font-weight: 800;
+  letter-spacing: .01em;
 }
 
 .social-links {
@@ -798,7 +805,6 @@ body.dark-mode .theme-switch-track { background: #657dc6; color: #edf1ff; }
 body.dark-mode .theme-toggle:focus-visible { outline-color: #8da7ed; }
 
 @media (prefers-reduced-motion: reduce) {
-  .developer-name { animation: none; }
   body,
   .sky,
   .sky::after,

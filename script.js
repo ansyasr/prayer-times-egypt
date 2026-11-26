@@ -140,6 +140,36 @@
     },
   ];
 
+  async function updateTodayText() {
+    const todayEl = $("todayText");
+    if (!todayEl) return;
+    const today = new Date();
+    const gregorian = fmtLongDate(today);
+    let hijri = "";
+    try {
+      const hijriData = await getData(`https://api.aladhan.com/v1/gToH/${apiDate(today)}`);
+      const hijriInfo = hijriData && hijriData.hijri ? hijriData.hijri : null;
+      if (hijriInfo) {
+        const day = hijriInfo.day ?? "";
+        const month = hijriInfo.month && hijriInfo.month.ar ? hijriInfo.month.ar : (hijriInfo.month && hijriInfo.month.en ? hijriInfo.month.en : "");
+        const year = hijriInfo.year ?? "";
+        hijri = `${num(day)} ${month} ${num(year)}`.trim();
+      }
+    } catch (error) {
+      hijri = "";
+    }
+    const gregorianDate = document.createElement("span");
+    gregorianDate.className = "today-date";
+    gregorianDate.textContent = gregorian;
+    todayEl.replaceChildren(gregorianDate);
+    if (hijri) {
+      const hijriDate = document.createElement("span");
+      hijriDate.className = "today-date";
+      hijriDate.textContent = hijri;
+      todayEl.append(hijriDate);
+    }
+  }
+
   const ADHKAR = {
     morning: [
       {
@@ -319,17 +349,32 @@
         source: "صحيح مسلم، رقم ٥٩١."
       },
       {
-        id: "after-prayer-tasbih",
-        title: "التسبيح والتحميد والتكبير",
-        repeat: 1,
-        repeatNote: "سبّح ٣٣ مرة، واحمد الله ٣٣ مرة، وكبّره ٣٣ مرة، ثم أتمّ المئة بالتهليل الوارد في الذكر التالي.",
-        text: "سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَاللَّهُ أَكْبَرُ.",
-        virtue: "من أذكار دبر الصلاة، وقد وردت صيغ في عددها وكيفية إتمامها.",
+        id: "after-prayer-subhan",
+        title: "سبحان الله",
+        repeat: 33,
+        text: "سُبْحَانَ اللَّهِ",
+        virtue: "من أذكار دبر الصلاة، ويُستحب أن يسبّح ٣٣ مرة.",
+        source: "صحيح مسلم، رقم ٥٩٧."
+      },
+      {
+        id: "after-prayer-alhamd",
+        title: "الحمد لله",
+        repeat: 33,
+        text: "الْحَمْدُ لِلَّهِ",
+        virtue: "من أذكار دبر الصلاة، ويُستحب أن يحمد الله ٣٣ مرة.",
+        source: "صحيح مسلم، رقم ٥٩٧."
+      },
+      {
+        id: "after-prayer-takbir",
+        title: "الله أكبر",
+        repeat: 33,
+        text: "اللَّهُ أَكْبَرُ",
+        virtue: "من أذكار دبر الصلاة، ويُستحب أن يكبِّر ٣٣ مرة.",
         source: "صحيح مسلم، رقم ٥٩٧."
       },
       {
         id: "after-prayer-tahlil",
-        title: "تمام المئة بعد التسبيح",
+        title: "لا إله إلا الله",
         repeat: 1,
         text: "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.",
         virtue: "من قال هذا الذكر بعد كل صلاة غُفرت خطاياه وإن كانت مثل زبد البحر.",
@@ -371,13 +416,45 @@
         source: "صحيح البخاري، رقم ٥٠١٧."
       },
       {
-        id: "sleep-tasbih",
-        title: "التسبيح والتحميد والتكبير قبل النوم",
-        repeat: 1,
-        repeatNote: "سبّح ٣٣ مرة، واحمد الله ٣٣ مرة، وكبّر ٣٤ مرة.",
-        text: "سُبْحَانَ اللَّهِ (٣٣ مرة)، الْحَمْدُ لِلَّهِ (٣٣ مرة)، اللَّهُ أَكْبَرُ (٣٤ مرة).",
+        id: "sleep-subhan",
+        title: "سبحان الله",
+        repeat: 33,
+        text: "سُبْحَانَ اللَّهِ",
         virtue: "علّم النبي ﷺ فاطمة وعليًّا رضي الله عنهما هذا الذكر عند أخذ المضجع.",
         source: "صحيح البخاري، رقم ٣٧٠٥؛ صحيح مسلم، رقم ٢٧٢٧."
+      },
+      {
+        id: "sleep-alhamd",
+        title: "الحمد لله",
+        repeat: 33,
+        text: "الْحَمْدُ لِلَّهِ",
+        virtue: "علّم النبي ﷺ فاطمة وعليًّا رضي الله عنهما هذا الذكر عند أخذ المضجع.",
+        source: "صحيح البخاري، رقم ٣٧٠٥؛ صحيح مسلم، رقم ٢٧٢٧."
+      },
+      {
+        id: "sleep-takbir",
+        title: "الله أكبر",
+        repeat: 33,
+        text: "اللَّهُ أَكْبَرُ",
+        virtue: "علّم النبي ﷺ فاطمة وعليًّا رضي الله عنهما هذا الذكر عند أخذ المضجع.",
+        source: "صحيح البخاري، رقم ٣٧٠٥؛ صحيح مسلم، رقم ٢٧٢٧."
+      },
+      {
+        id: "sleep-tahlil",
+        title: "لا إله إلا الله",
+        repeat: 1,
+        text: "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.",
+        virtue: "من ختم هذا الذكر بعد التسبيح كان خيرًا في الليل، وأعظم في الثواب.",
+        source: "صحيح مسلم، رقم ٥٩٧."
+      },
+      {
+        id: "sleep-al-mulk",
+        title: "سورة الملك",
+        repeat: 1,
+        text: "تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ. ...",
+        smallText: true,
+        virtue: "سورة الملك من السور الجامعة في الحفظ والرحمة، تُقرأ عند النوم في المساء.",
+        source: "سورة الملك، آيات ١-٢٩."
       },
       {
         id: "sleep-dua",
@@ -799,6 +876,7 @@
 
       const text = document.createElement("p");
       text.className = "adhkar-text";
+      if (item.smallText) text.classList.add("adhkar-text-small");
       text.textContent = adhkarPeriod === "evening" && item.eveningText ? item.eveningText : item.text;
 
       if (item.repeatNote) {
@@ -1016,7 +1094,7 @@
     const d = new Date().getDate();
     if (d !== lastDay) {
       lastDay = d;
-      $("todayText").textContent = fmtLongDate(new Date());
+      updateTodayText();
       renderAll();
       renderAdhkar();
     }
@@ -1161,7 +1239,7 @@
 
   function init() {
     initTheme();
-    $("todayText").textContent = fmtLongDate(new Date());
+    updateTodayText();
     $("year").textContent = num(new Date().getFullYear());
 
     fillGovs($("dGov"));
