@@ -948,8 +948,8 @@
       adhkarProgress[progressKey] = readAdhkarProgress("after-prayer", progressKey);
       renderAdhkar();
     });
-  });
-
+  });  
+  
   $("adhkarReset").addEventListener("click", () => {
     refreshAdhkarDate();
     adhkarProgress[getAdhkarProgressKey()] = {};
